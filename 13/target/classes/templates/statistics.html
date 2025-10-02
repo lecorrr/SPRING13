@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Statistics</title>
+</head>
+<body>
+<h1>Statistics</h1>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Original URL</th>
+        <th>Shortened URL</th>
+        <th>Clicks</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="link : ${links}">
+        <td th:text="${link.id}"></td>
+        <td th:text="${link.url}"></td>
+        <td th:text="${link.shortUrl}"></td>
+        <td th:text="${link.clicks}"></td>
+        <td>
+            <form th:action="@{'/statistics/delete/' + ${link.id}}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
